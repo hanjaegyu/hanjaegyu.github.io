@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peter Han</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #6e6e6e;
+      --line: #eaeaea;
+      --max-w: 1320px;
+      --font: "Inter", "Helvetica Neue", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* ── Page Container ── */
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 56px 96px;
+    }
+
+    /* ── Top Header ── */
+    .site-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 64px 0 84px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #333333;
+    }
+
+    .top-nav a {
+      transition: opacity 0.18s ease;
+    }
+
+    .top-nav a:hover {
+      opacity: 0.55;
+    }
+
+    .top-nav a.active {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── 3-Column Square Grid (Main Work Page) ── */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 28px;
+      row-gap: 48px;
+    }
+
+    .card {
+      display: block;
+    }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1; /* 정사각형 썸네일 */
+      overflow: hidden;
+      background: #ffffff; /* 마우스 오버 시 하얗게 변하는 배경 */
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .card:hover .card-thumb img {
+      opacity: 0.35; /* 숫자가 작을수록 더 하얗게 변함 */
+    }
+
+    .card-title {
+      margin-top: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+      color: var(--text);
+    }
+
+    /* ── Project Detail View (Left Images + Right Description) ── */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .detail-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .detail-gallery figure {
+      margin: 0;
+    }
+
+    .detail-gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #f5f5f5;
+      cursor: zoom-in;
+    }
+
+    .detail-gallery figcaption {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .detail-info {
+      position: sticky;
+      top: 36px;
+    }
+
+    .detail-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .detail-year {
+      font-size: 12px;
+      font-weight: 400;
+      color: #555555;
+      margin-bottom: 18px;
+    }
+
+    .detail-link {
+      display: inline-block;
+      font-size: 11.5px;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-bottom: 18px;
+      transition: opacity 0.18s ease;
+    }
+
+    .detail-link:hover {
+      opacity: 0.6;
+    }
+
+    .detail-desc {
+      font-size: 11.5px;
+      line-height: 1.68;
+      color: #222222;
+      white-space: pre-line;
+    }
+
+    .detail-pager {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .detail-pager a:hover {
+      color: var(--text);
+    }
+
+    /* ── Contact View ── */
+    .contact-wrap {
+      max-width: 540px;
+    }
+
+    .contact-bio {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #222222;
+      white-space: pre-line;
+      margin-bottom: 36px;
+    }
+
+    .contact-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .contact-label {
+      min-width: 84px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: lowercase;
+    }
+
+    .contact-value {
+      flex: 1;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .contact-value a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .copy-btn {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 8px;
+      border: 1px solid #dddddd;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* ── Lightbox (Full-screen Image Zoom) ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.94);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: min(94vw, 1400px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+      position: fixed;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 26px;
+      line-height: 1;
+      padding: 10px 14px;
+      transition: opacity 0.18s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      opacity: 0.6;
+    }
+
+    .lightbox-close {
+      top: 16px;
+      right: 18px;
+      font-size: 28px;
+    }
+
+    .lightbox-prev {
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-next {
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-prev.hidden,
+    .lightbox-next.hidden {
+      display: none;
+    }
+
+    /* ── Tablet ── */
+    @media (max-width: 960px) {
+      .wrap {
+        padding: 0 32px 72px;
+      }
+
+      .site-header {
+        padding: 48px 0 56px;
+      }
+
+      .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 22px;
+        row-gap: 40px;
+      }
+
+      .detail-layout {
+        grid-template-columns: minmax(0, 1fr) 230px;
+        gap: 32px;
+      }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 720px) {
+      .wrap {
+        padding: 0 20px 64px;
+      }
+
+      .site-header {
+        padding: 32px 0 40px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+        row-gap: 36px;
+      }
+
+      /* 모바일에서는 프로젝트 설명이 위로, 이미지가 아래로 배치됨 */
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .detail-info {
+        position: static;
+        order: -1;
+      }
+
+      .detail-title {
+        font-size: 16px;
+      }
+
+      .detail-desc {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="#work" id="siteBrand">Peter Han</a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#work" id="navWork">work</a>
+        <a href="#contact" id="navContact">contact</a>
+      </nav>
+    </header>
+
+    <main id="mainContent"></main>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lbImg" src="" alt="" />
+      <p class="lightbox-caption" id="lbCaption"></p>
+    </div>
+    <button class="lightbox-next" id="lbNext" aria-label="Next">&#8250;</button>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 본인 정보 & 프로젝트 목록 (여기만 수정하시면 됩니다)
+       ========================================================================= */
+    const SITE = {
+      name: "Peter Han",
+      email: "your.email@example.com", // 본인 이메일로 수정
+      location: "Toronto, Canada",
+      bio: "Master of Urban Design candidate at the University of Toronto.\nWorking across architecture, urban design, photography, and analogue drawing.",
+      linkedin: "https://www.linkedin.com/",   // 본인 LinkedIn 주소
+      instagram: "https://www.instagram.com/", // 본인 Instagram 주소
+      cvUrl: "" // 예: "files/CV.pdf" (비워두면 자동 숨김)
+    };
+
+    const PROJECTS = [
+      {
+        id: "mirror",
+        title: "Mirror (Architecture)",
+        year: "2024",
+        linkText: "", // 필요시 입력 예: "full publication available here"
+        linkUrl: "",  // 필요시 URL 입력
+        cover: "images/mirror/cover.jpg",
+        description: "프로젝트 첫 번째 문단을 여기에 입력하세요.\n\n문단 사이를 띄우려면 \\n\\n 을 두 번 넣으면 됩니다.",
+        images: [
+          { src: "images/mirror/01.jpg", caption: "" },
+          { src: "images/mirror/02.jpg", caption: "" }
+        ]
+      },
+      {
+        id: "on-my-way",
+        title: "On My Way (Architecture)",
+        year: "2024",
+        linkText: "",
+        linkUrl: "",
+        cover: "images/on-my-way/cover.jpg",
+        description: "프로젝트 설명을 여기에 입력하세요.",
+        images: [
+          { src: "images/on-my-way/01.jpg", caption: "" }
+        ]
+      },
+      {
+        id: "from-steps-to-stories",
+        title: "From Steps to Stories (Urban Design)",
+        year: "2024",
+        linkText: "",
+        linkUrl: "",
+        cover: "images/from-steps-to-stories/cover.jpg",
+        description: "프로젝트 설명을 여기에 입력하세요.",
+        images: [
+          { src: "images/from-steps-to-stories/01.jpg", caption: "" }
+        ]
+      },
+      {
+        id: "collage",
+        title: "Collage (Architecture)",
+        year: "2025",
+        linkText: "",
+        linkUrl: "",
+        cover: "images/collage/cover.jpg",
+        description: "프로젝트 설명을 여기에 입력하세요.",
+        images: [
+          { src: "images/collage/01.jpg", caption: "" }
+        ]
+      },
+      {
+        id: "invisible-geometry",
+        title: "Invisible Geometry (Architecture)",
+        year: "2025",
+        linkText: "",
+        linkUrl: "",
+        cover: "images/invisible-geometry/cover.jpg",
+        darkPlaceholder: true,
+        description: "프로젝트 설명을 여기에 입력하세요.",
+        images: [
+          { src: "images/invisible-geometry/01.jpg", caption: "" }
+        ]
+      },
+      {
+        id: "polyrama",
+        title: "Polyrama (B.Arch Thesis)",
+        year: "2025",
+        linkText: "",
+        linkUrl: "",
+        cover: "images/polyrama/cover.jpg",
+        darkPlaceholder: true,
+        description: "프로젝트 설명을 여기에 입력하세요.",
+        images: [
+          { src: "images/polyrama/01.jpg", caption: "" }
+        ]
+      },
+      {
+        id: "megots-seulement",
+        title: "Mégots seulement (Photograph)",
+        year: "",
+        linkText: "",
+        linkUrl: "",
+        cover: "images/megots-seulement/cover.jpg",
+        description: "",
+        images: [
+          { src: "images/megots-seulement/01.jpg", caption: "" }
+        ]
+      },
+      {
+        id: "thirsty",
+        title: "Thirsty (Photograph)",
+        year: "",
+        linkText: "",
+        linkUrl: "",
+        cover: "images/thirsty/cover.jpg",
+        description: "",
+        images: [
+          { src: "images/thirsty/01.jpg", caption: "" }
+        ]
+      },
+      {
+        id: "watercolor-03",
+        title: "Watercolor_03 (Analogue)",
+        year: "",
+        linkText: "",
+        linkUrl: "",
+        cover: "images/watercolor-03/cover.jpg",
+        description: "",
+        images: [
+          { src: "images/watercolor-03/01.jpg", caption: "" }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. 렌더링 및 라이트박스 로직 (수정 불필요)
+       ========================================================================= */
+    const mainContent = document.getElementById("mainContent");
+    const siteBrand = document.getElementById("siteBrand");
+    const navWork = document.getElementById("navWork");
+    const navContact = document.getElementById("navContact");
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+    const lbClose = document.getElementById("lbClose");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+
+    let lbItems = [];
+    let lbIndex = 0;
+
+    document.title = SITE.name;
+    siteBrand.textContent = SITE.name;
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function makePlaceholder(title, path, isDark) {
+      const bg = isDark ? "#111111" : "#f2f2f2";
+      const fg = isDark ? "#efefef" : "#222222";
+      const sub = isDark ? "#888888" : "#8e8e8e";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+          <rect width="800" height="800" fill="${bg}"/>
+          <text x="400" y="392" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="600" fill="${fg}">${esc(title)}</text>
+          <text x="400" y="426" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="${sub}">${esc(path)}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function attachFallback(img, title, path, isDark) {
+      img.addEventListener(
+        "error",
+        function () {
+          img.src = makePlaceholder(title, path, isDark);
+        },
+        { once: true }
+      );
+    }
+
+    function parseRoute() {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash === "contact") return { type: "contact" };
+      if (hash.startsWith("project/")) {
+        const slug = hash.slice("project/".length);
+        const found = PROJECTS.find((p) => p.id === slug);
+        if (found) return { type: "project", project: found };
+      }
+      return { type: "work" };
+    }
+
+    function renderWork() {
+      const cardsHtml = PROJECTS.map(
+        (p) => `
+        <a class="card" href="#project/${esc(p.id)}">
+          <div class="card-thumb">
+            <img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" data-title="${esc(p.title)}" data-path="${esc(p.cover)}" data-dark="${p.darkPlaceholder ? "1" : "0"}" />
+          </div>
+          <div class="card-title">${esc(p.title)}</div>
+        </a>`
+      ).join("");
+
+      mainContent.innerHTML = `<section class="work-grid" aria-label="Selected works">${cardsHtml}</section>`;
+
+      mainContent.querySelectorAll(".card-thumb img").forEach((img) => {
+        attachFallback(img, img.dataset.title, img.dataset.path, img.dataset.dark === "1");
+      });
+    }
+
+    function renderProject(proj) {
+      const galleryList =
+        proj.images && proj.images.length
+          ? proj.images
+          : [{ src: proj.cover, caption: "" }];
+
+      const galleryHtml = galleryList
+        .map(
+          (item) => `
+          <figure>
+            <img src="${esc(item.src)}" alt="${esc(item.caption || proj.title)}" data-title="${esc(proj.title)}" data-path="${esc(item.src)}" data-dark="${proj.darkPlaceholder ? "1" : "0"}" />
+            ${item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : ""}
+          </figure>`
+        )
+        .join("");
+
+      const linkHtml =
+        proj.linkText && proj.linkUrl
+          ? `<a class="detail-link" href="${esc(proj.linkUrl)}" target="_blank" rel="noopener noreferrer">${esc(proj.linkText)}</a>`
+          : "";
+
+      const idx = PROJECTS.findIndex((p) => p.id === proj.id);
+      const prev = idx > 0 ? PROJECTS[idx - 1] : null;
+      const next = idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null;
+
+      mainContent.innerHTML = `
+        <article>
+          <div class="detail-layout">
+            <div class="detail-gallery">${galleryHtml}</div>
+            <aside class="detail-info">
+              <h1 class="detail-title">${esc(proj.title)}</h1>
+              ${proj.year ? `<div class="detail-year">${esc(proj.year)}</div>` : ""}
+              ${linkHtml}
+              ${proj.description ? `<p class="detail-desc">${esc(proj.description)}</p>` : ""}
+            </aside>
+          </div>
+          <div class="detail-pager">
+            <div>${prev ? `<a href="#project/${esc(prev.id)}">&#8592; ${esc(prev.title)}</a>` : ""}</div>
+            <div>${next ? `<a href="#project/${esc(next.id)}">${esc(next.title)} &#8594;</a>` : ""}</div>
+          </div>
+        </article>
+      `;
+
+      const imgEls = Array.from(mainContent.querySelectorAll(".detail-gallery img"));
+      imgEls.forEach((img, i) => {
+        attachFallback(img, img.dataset.title, img.dataset.path, img.dataset.dark === "1");
+        img.addEventListener("click", () => {
+          lbItems = imgEls.map((el, j) => ({
+            src: el.currentSrc || el.src,
+            caption: galleryList[j].caption || proj.title
+          }));
+          openLightbox(i);
+        });
+      });
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1500);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+
+    function renderContact() {
+      mainContent.innerHTML = `
+        <section class="contact-wrap">
+          <p class="contact-bio">${esc(SITE.bio)}</p>
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-label">email</span>
+              <span class="contact-value"><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></span>
+              <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+            </div>
+            ${
+              SITE.location
+                ? `<div class="contact-row">
+                    <span class="contact-label">location</span>
+                    <span class="contact-value">${esc(SITE.location)}</span>
+                  </div>`
+                : ""
+            }
+            ${
+              SITE.linkedin
+                ? `<div class="contact-row">
+                    <span class="contact-label">linkedin</span>
+                    <span class="contact-value"><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener noreferrer">${esc(SITE.linkedin)}</a></span>
+                  </div>`
+                : ""
+            }
+            ${
+              SITE.instagram
+                ? `<div class="contact-row">
+                    <span class="contact-label">instagram</span>
+                    <span class="contact-value"><a href="${esc(SITE.instagram)}" target="_blank" rel="noopener noreferrer">${esc(SITE.instagram)}</a></span>
+                  </div>`
+                : ""
+            }
+            ${
+              SITE.cvUrl
+                ? `<div class="contact-row">
+                    <span class="contact-label">cv</span>
+                    <span class="contact-value"><a href="${esc(SITE.cvUrl)}" target="_blank" rel="noopener noreferrer">Download PDF</a></span>
+                  </div>`
+                : ""
+            }
+          </div>
+        </section>
+      `;
+
+      const copyBtn = document.getElementById("copyEmailBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => copyText(SITE.email, copyBtn));
+      }
+    }
+
+    function openLightbox(index) {
+      lbIndex = index;
+      updateLightbox();
+      lightbox.classList.add("open");
+      document.body.classList.add("no-scroll");
+    }
+
+    function updateLightbox() {
+      const item = lbItems[lbIndex];
+      if (!item) return;
+      lbImg.src = item.src;
+      lbImg.alt = item.caption || "";
+      lbCaption.textContent =
+        lbItems.length > 1
+          ? `${item.caption ? item.caption + "  —  " : ""}${lbIndex + 1} / ${lbItems.length}`
+          : item.caption || "";
+      lbPrev.classList.toggle("hidden", lbItems.length <= 1);
+      lbNext.classList.toggle("hidden", lbItems.length <= 1);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.classList.remove("no-scroll");
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lbPrev.addEventListener("click", () => {
+      lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length;
+      updateLightbox();
+    });
+    lbNext.addEventListener("click", () => {
+      lbIndex = (lbIndex + 1) % lbItems.length;
+      updateLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft" && lbItems.length > 1) lbPrev.click();
+      if (e.key === "ArrowRight" && lbItems.length > 1) lbNext.click();
+    });
+
+    function render() {
+      const route = parseRoute();
+      navWork.classList.toggle("active", route.type !== "contact");
+      navContact.classList.toggle("active", route.type === "contact");
+
+      if (route.type === "contact") {
+        renderContact();
+      } else if (route.type === "project") {
+        renderProject(route.project);
+      } else {
+        renderWork();
+      }
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    window.addEventListener("hashchange", render);
+    render();
+  </script>
+</body>
+</html>
